@@ -1,58 +1,23 @@
 package org.example;
 
-public class Persona {
-    private String name;
-    private int edad;
-    private String genero;
+public abstract class Persona {     //clase abstracta para definir roles de estudiante y profesor
+    private String nombre;
+    private int id;
+    private String email;
 
-    public Persona() {
-    }
-
-    public Persona(String genero, int edad, String name) {
-        this.genero = genero;
-        this.edad = edad;
-        this.name = name;
+    public Persona(String nombre, int id, String email) {
+        this.nombre = nombre;
+        this.id = id;
+        this.email = email;
     }
 
-    public int getEdad() {
-        return edad;
+    public void mostrarDatos(){
+        System.out.println("Nombre: " + nombre + " Id: " + id + " Email: " + email);
     }
 
-    public void setEdad(int edad) {
-        this.edad = edad;
-    }
-
-    public String getGenero() {
-        return genero;
-    }
-
-    public void setGenero(String genero) {
-        this.genero = genero;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    @Override
-    public String toString() {
-        return "Persona{" +
-                "edad=" + edad +
-                ", name='" + name + '\'' +
-                ", genero='" + genero + '\'' +
-                '}';
-    }
-
-    public int calcularPasos(){
-        return 0;
-    }
-    public double calcularSalario(){
-        return 0.0;
-    }
+    public abstract void soliPrestamo(Libro libro);  //metodo abstracto para el prestamo del libro
 }
+
+
 
 

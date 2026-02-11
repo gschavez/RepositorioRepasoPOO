@@ -1,22 +1,31 @@
 package org.example;
+
 public class Main {
-    public static void main(String[] args){
-        //crear persona desde el constructor vacio
 
-        Persona persona1 = new Persona();
+    public static void main(String[] args) {
 
-        persona1.setEdad(19);
-        persona1.setName("Stiven");
-        persona1.setGenero("Masculino");
+        Biblioteca b = new Biblioteca("Biblioteca Central", "Universidad"); //crear primer objeto
 
-        //Crear persona con constructor con todos los parametros
+        Libro libro1 = new Libro("1984", "George Orwell", "L001");   //instanciar objeto de la clase libro
 
-        Persona persona2 = new Persona("femenino", 19, "sara");
+        Estudiante estudiante1 = new Estudiante(
+                "Stiven",
+                123,
+                "stiven@uni.edu",
+                "Ingenieria",
+                5
 
-        System.out.println(persona1.toString());
-        System.out.println(persona2.toString());
+        );
+
+        b.agregarLibro(libro1);    //agregamos el objeto creado a una lista por medio del metodo
+        b.prestarLibro(estudiante1, libro1, "10/02/2026", "17/02/2026");
+
+        b.agregarLibro(libro1);
+
+        estudiante1.soliPrestamo(libro1);   // ← prueba del polimorfismo
+        b.prestarLibro(estudiante1, libro1, "10/02/2026", "17/02/2026");
+
+        //se realiza el pedido dos veces para que se compruebe que el prestamo si se esta haciando y que en la segunda vuela este ya no esta disponible
+
     }
-
-
-
 }
